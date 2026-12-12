@@ -125,3 +125,13 @@ def test_model_name(monkeypatch):
     assert main.model().model_name == "openai/gpt-6-luna"
     monkeypatch.setenv("MODEL_NAME", "openrouter/free")
     assert main.model().model_name == "openrouter/free"
+
+
+def test_steps_keep_text_readable():
+    message = AIMessage(
+        content="",
+        tool_calls=[tool_call("decide_claim", "1", reason="The plan’s limit")],
+    )
+    assert main.steps(message) == [
+        {"kind": "tool_call", "content": 'decide_claim {"reason": "The plan’s limit"}'}
+    ]

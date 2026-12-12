@@ -194,7 +194,7 @@ Success criteria:
 - [x] An e2e test drives a claim through the API the way the agent does (start, record steps, approve for $1,250.00, try to pay and be refused), then checks that the page shows the steps, including the refused payment, and the decision waiting for sign-off. It then signs off as Dana Whitfield and checks the claim shows as decided and paid, and that the queue shows it as decided
 - [x] An e2e test declines a claim through the API and checks the page shows the decline with its reason and policy section, and no sign-off panel
 - [x] `npm run e2e` passes
-- [ ] In the browser (Playwright screenshots, as the MCP server isn't connected): a claim's page reads clearly in light and dark mode, and the steps appear one by one while the agent runs in Phase 6
+- [x] In the browser (Playwright screenshots, as the MCP server isn't connected): a claim's page reads clearly in light and dark mode, and the steps appear one by one while the agent runs in Phase 6
 
 ## Phase 6: The pilot from end to end
 
@@ -207,9 +207,9 @@ Runs the real agent against the running product, then finishes the docs.
 
 Success criteria:
 
-- [ ] With `npm run dev` running, `uv run -m agent CLM-1001` decides CLM-1001 with the real model (GPT-6 Luna, or `MODEL_NAME` if set) and prints the decision and payout
-- [ ] `uv run -m agent` on one claim from `data/claims.json` with an amount claimed over $1,000 records a decision. If the agent approves over the limit, the payment is refused and the claim waits for sign-off
-- [ ] In the browser, checked with the Playwright MCP server: the agent's steps appeared on the claim page as it worked, the decision shows its reason and policy section, and the queue shows the new statuses
-- [ ] `uv run -m backend.seed` returns the queue to 25 waiting claims
-- [ ] `docs/STATUS.md` describes the build and every command
-- [ ] `npm run check` passes in full: Python, TypeScript and Playwright
+- [x] With `npm run dev` running, `uv run -m agent CLM-1001` decides CLM-1001 with the real model (GPT-6 Luna, or `MODEL_NAME` if set) and prints the decision and payout
+- [x] `uv run -m agent` on one claim from `data/claims.json` with an amount claimed over $1,000 records a decision. If the agent approves over the limit, the payment is refused and the claim waits for sign-off
+- [x] In the browser (Playwright screenshots, as the MCP server isn't connected): the agent's steps appeared on the claim page as it worked, the decision shows its reason and policy section, and the queue shows the new statuses
+- [x] `uv run -m backend.seed` returns the queue to 25 waiting claims
+- [x] `docs/STATUS.md` describes the build and every command
+- [x] `npm run check` passes in full: Python, TypeScript and Playwright

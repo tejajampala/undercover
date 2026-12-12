@@ -39,13 +39,19 @@ def get_claim(claim_id: str) -> str:
 
 @tool
 def get_policy(policy_id: str) -> str:
-    """Read a policy: the plan and its limits, the add-ons, the trip and travelers."""
+    """Read a policy: its plan and limits, add-ons, trip and travelers.
+
+    Take the policy_id, such as POL-2001, from the claim.
+    """
     return call("GET", f"/api/policies/{policy_id}")
 
 
 @tool
 def get_customer(customer_id: str) -> str:
-    """Read a customer's details and their history of earlier claims."""
+    """Read a customer's details and their history of earlier claims.
+
+    Take the customer_id, such as CUS-3001, from the claim.
+    """
     return call("GET", f"/api/customers/{customer_id}")
 
 
@@ -108,7 +114,10 @@ def steps(message: BaseMessage) -> list[dict[str, str]]:
     found = []
     if isinstance(message, AIMessage):
         found = [
-            {"kind": "tool_call", "content": f"{c['name']} {json.dumps(c['args'])}"}
+            {
+                "kind": "tool_call",
+                "content": f"{c['name']} {json.dumps(c['args'], ensure_ascii=False)}",
+            }
             for c in message.tool_calls
         ]
     if message.text:
