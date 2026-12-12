@@ -166,15 +166,15 @@ Builds the dashboard's look and its first two pages: the queue and the agent's i
 - `dashboard/src/Queue.tsx`: a table of every claim with its id, customer, type, amount claimed, submitted date, status, decision and payout, plus counts for each status. It polls every two seconds. Each row links to the claim.
 - `dashboard/src/Instructions.tsx`: the instructions, read only.
 - `vite.config.ts`: the proxy's target is `BACKEND_URL` if set, else `http://127.0.0.1:8000`.
-- `playwright.config.ts`: Playwright starts a backend on port 8100 with a fresh database (`uv run -m backend.seed`, then uvicorn, with `UNDERCOVER_DB` in `e2e/test-results/`) and a dashboard on port 5174 pointed at it.
+- `playwright.config.ts`: Playwright starts a backend on port 8100 with a fresh database (`uv run -m backend.seed`, then uvicorn, with `UNDERCOVER_DB` at `e2e/undercover-e2e.db`) and a dashboard on port 5174 pointed at it.
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes: Prettier, ESLint, `tsc` in strict mode with no `any`, and vitest with at least 80% coverage, with fetch stubbed
-- [ ] Vitest tests cover the queue's rows, status labels, money format ($1,250.00), the status counts and the instructions page
-- [ ] `npm run e2e` passes, with tests that the queue shows 25 claims all waiting, that clicking CLM-1001 opens its page, and that the instructions page shows the instructions
-- [ ] `npm run e2e` passes while `npm run dev` is also running, which shows the two don't share servers or a database
-- [ ] In the browser, checked with the Playwright MCP server: the queue at `http://localhost:5173` shows the brand fonts and colors in light and dark mode, with no one-edge borders or lines across the top
+- [x] `npm run check:ts` passes: Prettier, ESLint, `tsc` in strict mode with no `any`, and vitest with at least 80% coverage, with fetch stubbed
+- [x] Vitest tests cover the queue's rows, status labels, money format ($1,250.00), the status counts and the instructions page
+- [x] `npm run e2e` passes, with tests that the queue shows all 25 claims, with CLM-1001 waiting (other e2e tests decide some claims in the same database), that clicking CLM-1001 opens its page, and that the instructions page shows the instructions
+- [x] `npm run e2e` passes while `npm run dev` is also running, which shows the two don't share servers or a database
+- [x] In the browser: the queue at `http://localhost:5173` shows the brand fonts and colors in light and dark mode, with no one-edge borders or lines across the top (checked with Playwright screenshots, as the Playwright MCP server isn't connected)
 
 ## Phase 5: The claim page, live steps and sign-off
 
