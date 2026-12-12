@@ -145,13 +145,13 @@ Builds the agent from the skeleton: tools that call the API, instructions from t
 
 Success criteria:
 
-- [ ] `uv run pytest agent -q` passes. Every test uses a stub model and calls no real model
-- [ ] A stub-model test runs CLM-1001 from start to finish: the tools read the claim, policy, customer and wording, then decide an approval of $420.00 and pay it. The claim ends `decided` and paid, and its steps hold each tool call, tool result and the final message
-- [ ] A stub-model test approves a claim for over $1,000 and then tries to pay: the pay tool returns the sign-off message, the claim ends `awaiting_signoff` and no payment exists
-- [ ] `GET /api/instructions` returns the text of `backend/instructions.md`, and a test confirms `run` takes its system prompt from it
-- [ ] A test of the command line with `run` stubbed confirms that `uv run -m agent` works only waiting claims, in queue order, and that `uv run -m agent CLM-1001` works just that claim
-- [ ] A search confirms nothing in `agent/` or `backend/` (tests aside) refers to `data/evals`
-- [ ] `npm run check:python` passes
+- [x] `uv run pytest agent -q` passes. Every test uses a stub model and calls no real model
+- [x] A stub-model test runs CLM-1001 from start to finish: the tools read the claim, policy, customer and wording, then decide an approval of $420.00 and pay it. The claim ends `decided` and paid, and its steps hold each tool call, tool result and the final message
+- [x] A stub-model test approves a claim for over $1,000 and then tries to pay: the pay tool returns the sign-off message, the claim ends `awaiting_signoff` and no payment exists
+- [x] `GET /api/instructions` returns the text of `backend/instructions.md`, and a test confirms `run` takes its system prompt from it
+- [x] A test of the command line with `run` stubbed confirms that `uv run -m agent` works only waiting claims, in queue order, and that `uv run -m agent CLM-1001` works just that claim
+- [x] A search confirms nothing in `agent/` or `backend/` (tests aside) refers to `data/evals`
+- [x] `npm run check:python` passes
 
 ## Phase 4: The dashboard's queue and instructions
 

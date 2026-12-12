@@ -98,3 +98,9 @@ def test_list_handlers(client):
         "Marcus Oyelaran",
         "Priya Raman",
     ]
+
+
+def test_get_instructions(client):
+    instructions = client.get("/api/instructions").json()["instructions"]
+    assert instructions.startswith("# The UnderCover Agent")
+    assert "decide_claim" in instructions

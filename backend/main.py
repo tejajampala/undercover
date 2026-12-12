@@ -5,6 +5,7 @@ import sqlite3
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, closing
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Annotated, Any, Literal, Self
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -20,6 +21,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="UnderCover", lifespan=lifespan)
+
+INSTRUCTIONS = Path(__file__).resolve().parent / "instructions.md"
 
 
 def connection() -> Iterator[sqlite3.Connection]:
@@ -181,6 +184,12 @@ def get_customer(customer_id: str, conn: Db) -> dict[str, Any]:
 def get_policy_wording() -> dict[str, str]:
     """Get the policy wording, the contract that decisions follow."""
     return {"policy_wording": (db.DATA / "policy_wording.md").read_text("utf-8")}
+
+
+@app.get("/api/instructions", operation_id="get_instructions")
+def get_instructions() -> dict[str, str]:
+    """Get the agent's instructions, read only."""
+    return {"instructions": INSTRUCTIONS.read_text("utf-8")}
 
 
 @app.get("/api/handlers", operation_id="list_handlers")

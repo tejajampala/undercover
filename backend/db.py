@@ -66,7 +66,7 @@ def load(name: str):
 
 
 def seed(connection: sqlite3.Connection) -> None:
-    """Create the tables and fill them from data/, leaving out data/evals/."""
+    """Create the tables and fill them from data/, never the evaluation set."""
     connection.executescript(SCHEMA)
     connection.execute(
         "INSERT INTO company VALUES (?)", (json.dumps(load("company.json")),)
