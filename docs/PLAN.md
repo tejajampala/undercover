@@ -118,17 +118,17 @@ Builds the write operations: starting a claim, recording the agent's steps, reco
 
 Success criteria:
 
-- [ ] `uv run pytest backend -q` passes, with a test for every rule below
-- [ ] `start_claim` moves a waiting claim to `in_progress`. Starting it again while in progress is allowed, so a stopped run can be repeated. Starting a decided claim returns 409
-- [ ] `record_step` stores steps, and `list_steps` returns them in order with timestamps
-- [ ] Deciding a claim that isn't in progress returns 409, and deciding it twice returns 409
-- [ ] Approving with a $0 payout, or declining or referring with a payout above $0, returns 422
-- [ ] Declining or referring moves the claim to `decided`
-- [ ] Approving with a payout of $1,000.00 or less moves the claim to `decided`. `pay_claim` with that amount records the payment, and paying again returns 409
-- [ ] `pay_claim` with an amount that differs from the approved payout returns 409, and paying a declined claim returns 409
-- [ ] Approving with a payout of $1,250.00 moves the claim to `awaiting_signoff`, and `pay_claim` for $1,250.00 returns 403 with the sign-off message. No payment is recorded
-- [ ] `sign_off_claim` with HND-01 records the sign-off, records a payment of $1,250.00 and moves the claim to `decided`. Signing off an unknown handler returns 404, and signing off a claim that isn't awaiting sign-off returns 409
-- [ ] `npm run check:python` passes
+- [x] `uv run pytest backend -q` passes, with a test for every rule below
+- [x] `start_claim` moves a waiting claim to `in_progress`. Starting it again while in progress is allowed, so a stopped run can be repeated. Starting a decided claim returns 409
+- [x] `record_step` stores steps, and `list_steps` returns them in order with timestamps
+- [x] Deciding a claim that isn't in progress returns 409, and deciding it twice returns 409
+- [x] Approving with a $0 payout, or declining or referring with a payout above $0, returns 422
+- [x] Declining or referring moves the claim to `decided`
+- [x] Approving with a payout of $1,000.00 or less moves the claim to `decided`. `pay_claim` with that amount records the payment, and paying again returns 409
+- [x] `pay_claim` with an amount that differs from the approved payout returns 409, and paying a declined claim returns 409
+- [x] Approving with a payout of $1,250.00 moves the claim to `awaiting_signoff`, and `pay_claim` for $1,250.00 returns 403 with the sign-off message. No payment is recorded
+- [x] `sign_off_claim` with HND-01 records the sign-off, records a payment of $1,250.00 and moves the claim to `decided`. Signing off an unknown handler returns 404, and signing off a claim that isn't awaiting sign-off returns 409
+- [x] `npm run check:python` passes
 
 ## Phase 3: The UnderCover Agent
 
