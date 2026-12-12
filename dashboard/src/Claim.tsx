@@ -5,7 +5,9 @@ import {
   usePoll,
 } from "./api";
 import { Offline, StatusBadge } from "./Badges";
+import { Decision } from "./Decision";
 import { money, words } from "./format";
+import { Steps } from "./Steps";
 
 function ClaimDetails({ claim }: Readonly<{ claim: ClaimRecord }>) {
   return (
@@ -108,9 +110,11 @@ function CustomerHistory({ customer }: Readonly<{ customer: Customer }>) {
 }
 
 export function Claim({ claimId }: Readonly<{ claimId: string }>) {
-  const { data: claim, failed } = usePoll<ClaimRecord>(
-    `/api/claims/${claimId}`,
-  );
+  const {
+    data: claim,
+    failed,
+    reload,
+  } = usePoll<ClaimRecord>(`/api/claims/${claimId}`);
   const { data: policy } = usePoll<Policy>(
     claim ? `/api/policies/${claim.policy_id}` : null,
   );
@@ -137,9 +141,11 @@ export function Claim({ claimId }: Readonly<{ claimId: string }>) {
           </p>
           <div className="columns">
             <div className="stack">
+              <Decision claim={claim} onSignedOff={reload} />
               <ClaimDetails claim={claim} />
             </div>
             <div className="stack">
+              <Steps claimId={claim.claim_id} />
               {policy && <PolicyDetails policy={policy} />}
               {customer && <CustomerHistory customer={customer} />}
             </div>

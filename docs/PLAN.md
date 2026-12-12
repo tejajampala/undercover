@@ -190,11 +190,11 @@ Builds the claim page: the claim in full, the agent's decision and reasons, its 
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes, with vitest tests for each decision state, the payment states, the sign-off panel (shown only while awaiting sign-off, posting the chosen handler) and the step list
-- [ ] An e2e test drives a claim through the API the way the agent does (start, record steps, approve for $1,250.00, try to pay and be refused), then checks that the page shows the steps, including the refused payment, and the decision waiting for sign-off. It then signs off as Dana Whitfield and checks the claim shows as decided and paid, and that the queue shows it as decided
-- [ ] An e2e test declines a claim through the API and checks the page shows the decline with its reason and policy section, and no sign-off panel
-- [ ] `npm run e2e` passes
-- [ ] In the browser, checked with the Playwright MCP server: a claim's page reads clearly in light and dark mode, and the steps appear one by one while the agent runs in Phase 6
+- [x] `npm run check:ts` passes, with vitest tests for each decision state, the payment states, the sign-off panel (shown only while awaiting sign-off, posting the chosen handler) and the step list
+- [x] An e2e test drives a claim through the API the way the agent does (start, record steps, approve for $1,250.00, try to pay and be refused), then checks that the page shows the steps, including the refused payment, and the decision waiting for sign-off. It then signs off as Dana Whitfield and checks the claim shows as decided and paid, and that the queue shows it as decided
+- [x] An e2e test declines a claim through the API and checks the page shows the decline with its reason and policy section, and no sign-off panel
+- [x] `npm run e2e` passes
+- [ ] In the browser (Playwright screenshots, as the MCP server isn't connected): a claim's page reads clearly in light and dark mode, and the steps appear one by one while the agent runs in Phase 6
 
 ## Phase 6: The pilot from end to end
 
